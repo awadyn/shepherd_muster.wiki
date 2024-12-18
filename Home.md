@@ -15,6 +15,6 @@ MustHerd is designed to generalize energy proportionality optimizations that we 
 MustHerd operation is divided hierarchically: a shepherd manages musters, a muster manages sheep, a sheep manages log and control entities. 
 * Control objects encapsulate control settings whose values can be optimized as per some optimization target.
 * Log objects encapsulate representations of execution behavior that are parameterized by a set of metrics.
-* A sheep object represents a computational resource (e.g. core, cache, container, memory unit, etc.) whose execution behavior can be captured and recorded by potentially different logging frameworks.
+* A sheep object represents a computational resource (e.g. core, cache, container, memory unit, etc.) whose execution behavior can be recorded by potentially different logging frameworks and manipulated by potentially different control mechanisms.
 * A muster object represents a node on which computational resources reside. It coordinates execution logging and control application between the different sheep on the node.
 * A shepherd object represents the knowledge base of the system and encapsulates the coordination and management threads required for core system functionality - i.e. execution logging and control application - as well as threads that enable different specializations of log data processing and control optimization.

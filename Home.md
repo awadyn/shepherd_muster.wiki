@@ -13,6 +13,7 @@ We propose MustHerd as a framework for integrating learning with an online, feed
 MustHerd is designed to generalize energy proportionality optimizations that we have observed and to reveal novel ones.
 
 ## MustHerd Components
+![mustherd-overview](https://github.com/awadyn/shepherd_muster/blob/awadyn-misc/mustherd-overview.svg)
 MustHerd operation is divided hierarchically: a shepherd manages musters, a muster manages sheep, a sheep manages log and control entities. 
 * Control objects encapsulate control settings whose values can be optimized as per some optimization target.
 * Log objects encapsulate representations of execution behavior that are parameterized by a set of metrics.

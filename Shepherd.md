@@ -10,3 +10,6 @@ For example, a shepherd can request a single log entry at the start and/or end o
 Otherwise, a shepherd can request all log entries throughout execution. In this case, the shepherd will process each full memory buffer until the target execution completes.
 
 ## Control Optimization
+A shepherd interfaces with an optimization server that is responsible for issuing new control settings for the remote nodes that the shepherd is managing.
+The choice of optimization mechanism is defined upon shepherd specialization.
+It can range in complexity from a simple table lookup to a complex reinforcement learning agent call.

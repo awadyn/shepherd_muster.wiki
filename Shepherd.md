@@ -13,3 +13,9 @@ Otherwise, a shepherd can request all log entries throughout execution. In this 
 A shepherd interfaces with an optimization server that is responsible for issuing new control settings for the remote nodes that the shepherd is managing.
 The choice of optimization mechanism is defined upon shepherd specialization.
 It can range in complexity from a simple table lookup to a complex reinforcement learning agent call.
+
+### Core Shepherd
+The core shepherd functionality constitutes core shepherd initialization, logging, and control management.
+The core functionality is enabled by precise coordination between the shepherd and each of its musters.
+This coordination is in turn enabled by maintaining a muster's state as a mirrored state, whereby a local muster mirrors the state of a corresponding remote muster which runs on the server node targeted for optimization.
+A shepherd offloads muster coordination tasks to that muster's local and remote mirrors, which synchronize the log and control state on the remote node with its representation on the shepherd node.

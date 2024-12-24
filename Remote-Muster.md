@@ -1,11 +1,14 @@
 A remote muster runs on a remote server or worker node (relative to the shepherd) alongside a target application.
-The remote muster is the preliminary and core specialization of a muster. A remote muster is specialized to 1) 'attach to' a logging framework running natively on the remote node and 2) have access to native control primitives on the remote node.
-A remote muster must act in synchrony with the shepherd such that it reflects and actualizes control changes made by the shepherd for a muster.
+A remote muster must act in synchrony with its managing shepherd so that it reflects and actualizes control changes made by the shepherd on the target node.
 
-* ```remote_muster.go```: functionality to support server and client threads that coordinate with client and server threads of the mirror local muster to manage log and control synchronization 
-* ```muster_remote.go```: functionality to support remote muster threads that coordinate log recording and control application to different sheep on the remote node
+The remote muster is the preliminary and core specialization of a muster.
+A remote muster is designed to 1) access a logging framework running natively on the remote node and 2) access native control primitives on the remote node.
+The choice of logging framework and control primitives as well as the mechanisms by which to access them are specified upon specializing the remote muster for its target role.
 
 
-The core muster functionality remains common between local and remote muster specializations and includes the 'sheep' objects - computational resources that a muster must manage - and their attendant log and control objects.
-
-The core muster specialization remains common as well and includes sheep specializations: log metrics and buffer size specifications and a set of control settings chosen for optimization. 
+## Core Muster
+```
+defs.go  muster.go  remote_muster.go  muster_remote.go
+```
+The core muster functionality remains common between local and remote muster mirrors.
+A core muster manages a set of target 'sheep' objects - computational resources - and their attendant log and control objects.

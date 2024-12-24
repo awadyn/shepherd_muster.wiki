@@ -20,7 +20,7 @@ Each control is paired with setter and getter functions.
 ## Specialized Muster
 E.g. A remote muster specialized for Bayesian optimization of interrupt coalescing and dynamic voltage scaling control settings based on energy and performance execution behavior:
 ```
-bayopt_muster.go  bayopt_muster_specialization.go  ixgbe_log.go  itr_delay_control.go  dvfs_control.go
+bayopt_main.go  bayopt_muster.go  bayopt_muster_specialization.go  ixgbe_log.go  itr_delay_control.go  dvfs_control.go
 ```
 A remote muster is specialized to serve the log and control requirements of a specialized shepherd.
 Upon specialization, log metrics and buffer sizes are specified, along with control settings and their read and update functionality.

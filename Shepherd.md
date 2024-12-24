@@ -15,8 +15,9 @@ This coordination is implemented by maintaining a muster's state as a mirrored s
 A shepherd offloads log and control coordination tasks to its muster's local and remote mirrors.
 
 ## Specialized Shepherd
+E.g. A shepherd specialized for Bayesian optimization of interrupt coalescing and dynamic voltage scaling control settings based on energy and performance execution behavior:
 ```
-bayopt_muster.go  bayopt_shepherd.go  bayopt_main.go
+bayopt_main.go  bayopt_muster.go  bayopt_shepherd.go
 ```
 A shepherd is specialized to serve specific optimization goals.
 This specialization includes the choice of log metrics and buffer sizes, target control settings on the remote node, the method of log processing, and the method of control setting optimization.

@@ -3,7 +3,7 @@ A shepherd's role is to gather enough knowledge of the target nodes' execution b
 These decisions are made to optimize certain outcomes of execution, like performance and energy efficiency.
 The technique by which these optimizations are made can be arbitrarily defined to be as simple or as complex as the developer needs.
 
-### Core Shepherd
+## Core Shepherd
 ```
 defs.go  muster.go  local_muster.go  shepherd.go
 ```
@@ -14,7 +14,10 @@ The core functionality is enabled by precise coordination between the shepherd a
 This coordination is implemented by maintaining a muster's state as a mirrored state, whereby a local muster - running on the shepherd node - mirrors the state of a corresponding remote muster - running on the target server node. 
 A shepherd offloads log and control coordination tasks to its muster's local and remote mirrors.
 
-### Specialized Shepherd
+## Specialized Shepherd
+```
+bayopt_muster.go  bayopt_shepherd.go  bayopt_main.go
+```
 A shepherd is specialized to serve specific optimization goals.
 This specialization includes the choice of log metrics and buffer sizes, target control settings on the remote node, the method of log processing, and the method of control setting optimization.
 

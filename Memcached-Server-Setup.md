@@ -35,4 +35,12 @@ sudo modprobe ixgbe
 sudo ip link set dev <net_if> up
 sudo ip addr add 10.10.1.X/24 dev <net_if>
 sudo ./intel_set_irq_affinity.sh <net_if>
+
+# start single Memcached (N = $(nproc))
+taskset -c 0-<N-1> ~/memcached/memcached -u nobody -t N -m 32G -c 8192 -b 8192 -l 10.10.1.2 -B binary > mcd_dump 2>&1 < /dev/null
+
+# start multiple Memcached (M = N/2)
+taskset -c 0-A, M-B ~/memcached/memcached -p 11211 -u nobody -t N/2 -m 32G -c 8192 -b 8192 -l 10.10.1.2 -B binary > mcd_dump 2>&1 < /dev/null &
+taskset -c <A+1>-<M-1>, <B+1>-<N-1> ~/memcached/memcached -p 11212 -u nobody -t N/2 -m 32G -c 8192 -b 8192 -l 10.10.1.2 -B binary > mcd_dump 2>&1 < /dev/null &
+
 ```

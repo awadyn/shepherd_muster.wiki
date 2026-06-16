@@ -70,12 +70,19 @@ tar -xzf linux-6.15.1.tar.gz
 cp -r ixgbe/ linux-6.15.1/drivers/net/ethernet/intel/
 
 cd ~/linux-6.15.1/
+sudo modprobe overlay
+sudo modprobe br_netfilter
+sudo modprobe ip_tables
+sudo modprobe ip_vs
+sudo modprobe ip_vs_rr
+sudo modprobe nf_conntrack
 make olddefconfig
 make localmodconfig
 scripts/config --disable SYSTEM_TRUSTED_KEYS
 scripts/config --disable SYSTEM_REVOCATION_KEYS
 scripts/config --set-str CONFIG_SYSTEM_TRUSTED_KEYS ""
 scripts/config --set-str CONFIG_SYSTEM_REVOCATION_KEYS ""
+scripts/config --enable CONFIG_X86_MSR
 fakeroot make -j10
 sudo make modules_install
 sudo make install

@@ -51,5 +51,5 @@ sudo docker save --output ubuntu-memcached-1.0.tar ubuntu-memcached:1.0
 6. Load image at a later time
 ```
 sudo docker load --input ubuntu-memcached-1.0.tar
-sudo docker run -d --name memcached-server ubuntu-memcached:1.0 sleep infinity
+sudo docker run -d --network host --name memcached-server ubuntu-memcached:1.0 sleep infinity
 ```
